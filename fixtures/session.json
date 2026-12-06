@@ -1,0 +1,167 @@
+{
+  "devices": [
+    {
+      "id": "probe-slow",
+      "wire": "line",
+      "boot": 7,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "probe-detail",
+      "wire": "binary",
+      "boot": 11,
+      "retained": 5,
+      "requests": 2
+    },
+    {
+      "id": "flap",
+      "wire": "binary",
+      "boot": 6,
+      "retained": 6,
+      "requests": 3
+    },
+    {
+      "id": "dock-radio",
+      "wire": "udp",
+      "boot": 6,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "scan",
+      "wire": "line",
+      "boot": 4,
+      "retained": 5,
+      "requests": 2
+    }
+  ],
+  "parameters": {
+    "qualify": {
+      "maxBlindMinutes": 4,
+      "minCrossflowPa": 8
+    },
+    "zones": {
+      "wall": {
+        "rack": "wall",
+        "independent": "low"
+      },
+      "fast": {
+        "rack": "outer",
+        "independent": "high"
+      },
+      "reinspect": {
+        "air": "confirmed"
+      }
+    },
+    "oneCover": {
+      "ready": 14,
+      "windowEnd": 26,
+      "wallTrialMinutes": 10,
+      "sweepHoldMinutes": 9
+    },
+    "prior": {
+      "fastSweepDue": 24,
+      "earliestPartial": 19
+    },
+    "transfer": {
+      "wallReinspectAvailable": 28
+    }
+  },
+  "events": [
+    {
+      "at": 1,
+      "device": "dock-radio",
+      "kind": "position",
+      "body": {
+        "carrier": "c2",
+        "tote": "t83",
+        "row": "wall",
+        "level": 2,
+        "entered": true,
+        "at": 1
+      }
+    },
+    {
+      "at": 7,
+      "device": "probe-slow",
+      "kind": "air",
+      "body": {
+        "probe": "W",
+        "zone": "wall",
+        "coverage": [
+          1,
+          6
+        ],
+        "at": 6,
+        "rhLo": 65,
+        "rhHi": 73,
+        "paLo": 7,
+        "paHi": 12
+      }
+    },
+    {
+      "at": 10,
+      "device": "flap",
+      "kind": "flap",
+      "body": {
+        "zone": "wall",
+        "controller": "F4",
+        "actual": "closed-side",
+        "at": 10
+      }
+    },
+    {
+      "at": 12,
+      "device": "dock-radio",
+      "kind": "position",
+      "body": {
+        "carrier": "c2",
+        "tote": "t92",
+        "row": "outer",
+        "level": 0,
+        "entered": true,
+        "at": 11
+      }
+    },
+    {
+      "at": 15,
+      "device": "probe-detail",
+      "kind": "air",
+      "body": {
+        "probe": "H",
+        "zone": "fast",
+        "coverage": [
+          10,
+          14
+        ],
+        "at": 14,
+        "rhLo": 58,
+        "rhHi": 64,
+        "paLo": 8.6,
+        "paHi": 10
+      }
+    },
+    {
+      "at": 18,
+      "device": "flap",
+      "kind": "fan",
+      "body": {
+        "rpm": 70,
+        "mode": "low",
+        "boot": 6
+      }
+    },
+    {
+      "at": 22,
+      "device": "scan",
+      "kind": "release",
+      "body": {
+        "tote": "t92",
+        "ticket": "old-P2",
+        "actualReceiver": "branch-y",
+        "at": 22
+      }
+    }
+  ]
+}
