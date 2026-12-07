@@ -1,0 +1,75 @@
+{
+  "devices": [
+    { "id": "probe-slow", "wire": "line", "boot": 7, "retained": 8, "requests": 2 },
+    { "id": "probe-detail", "wire": "binary", "boot": 11, "retained": 10, "requests": 3 },
+    { "id": "flap", "wire": "binary", "boot": 6, "retained": 8, "requests": 4 },
+    { "id": "dock-radio", "wire": "udp", "boot": 6, "retained": 8, "requests": 2 },
+    { "id": "scan", "wire": "line", "boot": 4, "retained": 8, "requests": 3 }
+  ],
+  "parameters": {
+    "qualify": {
+      "maxBlindMinutes": 4,
+      "minCrossflowPa": 8
+    },
+    "zones": {
+      "wall": { "rack": "wall", "independent": "low" },
+      "fast": { "rack": "outer", "independent": "high" },
+      "reinspect": { "air": "confirmed" }
+    },
+    "oneCover": {
+      "ready": 14,
+      "windowEnd": 26,
+      "wallTrialMinutes": 10,
+      "sweepHoldMinutes": 9
+    },
+    "prior": {
+      "fastSweepDue": 24,
+      "earliestPartial": 19
+    },
+    "transfer": {
+      "wallReinspectAvailable": 28
+    }
+  },
+  "events": [
+    { "at": 1, "device": "dock-radio", "kind": "position",
+      "body": { "carrier": "c3", "tote": "w1", "row": "wall", "level": 1, "entered": true, "at": 1 } },
+    { "at": 1, "device": "dock-radio", "kind": "position",
+      "body": { "carrier": "c3", "tote": "w2", "row": "wall", "level": 2, "entered": true, "at": 1 } },
+    { "at": 1, "device": "dock-radio", "kind": "position",
+      "body": { "carrier": "c3", "tote": "f1", "row": "outer", "level": 0, "entered": true, "at": 1 } },
+    { "at": 2, "device": "dock-radio", "kind": "curtain",
+      "body": { "carrier": "c3", "sealed": true, "affectedZones": ["wall"], "at": 2 } },
+    { "at": 3, "device": "dock-radio", "kind": "crossflow",
+      "body": { "carrier": "c3", "tote": "w2", "row": "wall", "zone": "fast", "at": 3 } },
+    { "at": 1, "device": "flap", "kind": "flap",
+      "body": { "zone": "fast", "controller": "F2", "actual": "open", "at": 1 } },
+    { "at": 1, "device": "flap", "kind": "fan",
+      "body": { "rpm": 680, "mode": "low", "boot": 6, "at": 1 } },
+    { "at": 5, "device": "probe-slow", "kind": "air",
+      "body": { "probe": "W", "zone": "wall", "coverage": [1, 5], "at": 5,
+        "rhLo": 66, "rhHi": 72, "paLo": 6, "paHi": 11, "coarse": true } },
+    { "at": 6, "device": "flap", "kind": "flap",
+      "body": { "zone": "wall", "controller": "F4", "actual": "closed-side", "at": 6 } },
+    { "at": 6, "device": "flap", "kind": "fan",
+      "body": { "zone": "wall", "rpm": 0, "mode": "stop", "boot": 6, "at": 6 } },
+    { "at": 8, "device": "flap", "kind": "flap",
+      "body": { "zone": "fast", "controller": "F2", "actual": "open", "at": 8 } },
+    { "at": 8, "device": "flap", "kind": "fan",
+      "body": { "rpm": 720, "mode": "low", "boot": 6, "at": 8 } },
+    { "at": 5, "device": "probe-detail", "kind": "air",
+      "body": { "probe": "H", "zone": "fast", "coverage": [1, 5], "at": 5,
+        "rhLo": 60, "rhHi": 65, "paLo": 8.2, "paHi": 9.6 } },
+    { "at": 7, "device": "probe-detail", "kind": "air",
+      "body": { "probe": "H", "zone": "fast", "coverage": [4, 8], "at": 7,
+        "rhLo": 59, "rhHi": 64, "paLo": 8.4, "paHi": 9.8 } },
+    { "at": 10, "device": "probe-detail", "kind": "air",
+      "body": { "probe": "H", "zone": "fast", "coverage": [8, 12], "at": 10,
+        "rhLo": 58, "rhHi": 63, "paLo": 8.8, "paHi": 10.2 } },
+    { "at": 14, "device": "probe-detail", "kind": "air",
+      "body": { "probe": "H", "zone": "fast", "coverage": [12, 16], "at": 14,
+        "rhLo": 57, "rhHi": 62, "paLo": 9.1, "paHi": 10.5 } },
+    { "at": 15, "device": "probe-slow", "kind": "air",
+      "body": { "probe": "W", "zone": "wall", "coverage": [10, 15], "at": 15,
+        "rhLo": 67, "rhHi": 74, "paLo": 7.5, "paHi": 12, "coarse": true } }
+  ]
+}
